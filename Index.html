@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>OG Barber Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0c;--card:#17171a;--line:#2b2b30;--tx:#f2efe8;--mut:#9d9a92;--gold:#d4af37;--r:16px;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{margin:0}
+.gothic{font-family:UnifrakturCook,"Old English Text MT",Georgia,serif;font-weight:700}
+a{color:inherit}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:18px;align-items:center;padding:12px 18px;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav .gothic{font-size:22px;color:var(--gold)}
+nav a{text-decoration:none;color:var(--mut);font-size:14px}
+nav a:hover{color:var(--gold)}
+section{padding:72px 20px;max-width:1000px;margin:auto}
+h2{font-size:clamp(26px,5vw,38px);margin-bottom:8px}
+h2 span{color:var(--gold)}
+.sub{color:var(--mut);margin:0 0 28px}
+.hero{min-height:88vh;display:grid;place-content:center;text-align:center;max-width:none;background:radial-gradient(ellipse at 50% 30%,#2a2411 0,transparent 60%),var(--bg)}
+.hero .gothic{font-size:clamp(64px,18vw,150px);line-height:1;color:var(--gold);animation:logo 1.2s cubic-bezier(.2,.8,.2,1) both}
+.hero small{letter-spacing:.4em;text-transform:uppercase;color:var(--mut);animation:up 1s .5s both}
+.hero p{font-size:20px;margin:18px 0 30px;animation:up 1s .7s both}
+@keyframes logo{from{opacity:0;transform:scale(.8);filter:blur(8px)}}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:#111;font-weight:700;padding:13px 26px;border-radius:99px;text-decoration:none;cursor:pointer;font:700 15px Inter,sans-serif;transition:transform .25s,box-shadow .25s,background .25s;animation:up 1s .9s both}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(212,175,55,.35)}
+.btn.o{background:transparent;color:var(--tx);animation:none}
+.btn.o:hover{background:var(--gold);color:#111}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 10px 30px rgba(212,175,55,.15)}
+.card .ic{font-size:30px}
+.card h3{font-size:18px;margin:8px 0 2px}
+.card .pr{color:var(--gold);font-weight:700;font-size:20px}
+.card p{color:var(--mut);font-size:14px;margin:6px 0 0}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+td{padding:11px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;color:var(--gold)}
+.alert{background:linear-gradient(90deg,#3a2f0a,#241d06);border:1px solid var(--gold);border-radius:var(--r);padding:16px;margin-bottom:18px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .4s}
+.steps i.on{background:var(--gold)}
+.pane{display:none}
+.pane.show{display:block;animation:up .45s both}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:border-color .25s,background .25s}
+.opt:hover{border-color:var(--gold)}
+.opt.sel{border-color:var(--gold);background:#231e0a}
+.opt small{color:var(--mut);display:block}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.cal b{font-size:12px;color:var(--mut)}
+.cal button{aspect-ratio:1;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;cursor:pointer;transition:all .2s;font:inherit}
+.cal button:hover:not(.off){border-color:var(--gold)}
+.cal button.sel{background:var(--gold);color:#111;font-weight:700}
+.cal button.off{opacity:.3;cursor:not-allowed}
+.cal button.blk{opacity:.45;background:repeating-linear-gradient(45deg,#17171a,#17171a 6px,#222 6px,#222 12px)}
+.cal button.sp{border-color:var(--gold)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.slots button{padding:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:10px;cursor:pointer;transition:all .2s;font:inherit}
+.slots button:hover:not(:disabled){border-color:var(--gold)}
+.slots button.sel{background:var(--gold);color:#111;font-weight:700}
+.slots button:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#101012;color:var(--tx);font:inherit;margin:4px 0 12px}
+label{font-size:14px;color:var(--mut)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tot{font-size:20px;color:var(--gold);font-weight:700}
+.note{color:var(--mut);font-size:13px}
+footer{border-top:1px solid var(--line);padding:36px 20px;text-align:center;color:var(--mut);font-size:14px}
+footer .gothic{font-size:30px;color:var(--gold)}
+#adm{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px 40px;display:none}
+#adm.show{display:block}
+#adm .w{max-width:720px;margin:auto}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs button{flex:1}
+.ar{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--gold);color:#111;padding:10px 18px;border-radius:99px;font-weight:700;opacity:0;transition:opacity .3s;z-index:60;pointer-events:none}
+#toast.on{opacity:1}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.gal{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.ph{margin:0;position:relative;overflow:hidden;border-radius:var(--r);border:1px solid var(--line);aspect-ratio:4/5;background:var(--card);transition:transform .4s,border-color .3s,box-shadow .3s}
+.ph:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 10px 30px rgba(212,175,55,.2)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.ph:hover img{transform:scale(1.05)}
+.ph figcaption{position:absolute;inset:auto 0 0 0;padding:34px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;flex-direction:column}
+.ph figcaption span{color:var(--mut);font-size:13px}
+@media(max-width:640px){.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px}.gal .ph{flex:0 0 78%;scroll-snap-align:center}}
+.map{height:240px;border:1px solid var(--line);border-radius:var(--r);margin-bottom:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;background:linear-gradient(rgba(11,11,12,.55),rgba(11,11,12,.55)),repeating-linear-gradient(0deg,transparent 0 38px,#2b2b30 38px 39px),repeating-linear-gradient(90deg,transparent 0 38px,#2b2b30 38px 39px),#17171a}
+.map .pin{font-size:44px;animation:pin 2s ease-in-out infinite}
+@keyframes pin{50%{transform:translateY(-8px)}}
+.map span{color:var(--mut)}
+.tabs button{padding:10px 6px;font-size:13px}
+</style>
+</head>
+<body>
+<nav><span class="gothic">OG Barber</span><a href="#servicios">Servicios</a><a href="#galeria">Galería</a><a href="#horarios">Horarios</a><a href="#agenda">Agendar</a><a href="#ubicacion">Ubicación</a><a href="#contacto">Contacto</a></nav>
+
+<section class="hero" id="inicio">
+<small>Barbería · León, Gto.</small>
+<div class="gothic">OG Barber</div>
+<p>Estilo de calle. Precisión de estudio.</p>
+<div><a class="btn" href="#agenda">Agendar cita</a></div>
+</section>
+
+<section id="servicios" class="rv">
+<h2>Servicios y <span>precios</span></h2>
+<p class="sub">Las cejas se agregan como extra a un corte o a una barba.</p>
+<div class="grid" id="svc"></div>
+</section>
+
+<section id="galeria" class="rv">
+<h2>Galería</h2>
+<p class="sub">Trabajos reales hechos en el estudio. Desliza para ver más.</p>
+<div class="grid gal">
+<figure class="ph"><img loading="lazy" alt="Corte clásico en OG Barber" src="fotos/corte-clasico.jpg" style="object-position:50% 35%"><figcaption><b>Corte clásico</b><span>Limpio y definido</span></figcaption></figure>
+<figure class="ph"><img loading="lazy" alt="Corte con diseño en OG Barber" src="fotos/corte-diseno.jpg" style="object-position:50% 40%"><figcaption><b>Corte con diseño</b><span>Diseño a navaja y degradado</span></figcaption></figure>
+<figure class="ph"><img loading="lazy" alt="Barba perfilada en OG Barber" src="fotos/barba.jpg" style="object-position:40% 30%"><figcaption><b>Barba perfilada</b><span>Líneas y volumen en su lugar</span></figcaption></figure>
+</div>
+</section>
+
+<section id="horarios" class="rv">
+<h2>Horarios</h2>
+<div class="alert"><b>🎄 Horario especial:</b> el 23 y 24 de diciembre atendemos de 8:00 a.m. a 8:00 p.m.</div>
+<div class="box"><table id="hrs"></table></div>
+</section>
+
+<section id="agenda" class="rv">
+<h2>Agenda tu <span>cita</span></h2>
+<p class="sub">Elige servicio, fecha y hora en menos de un minuto.</p>
+<div class="box">
+<div class="steps" id="stp"></div>
+
+<div class="pane" data-s="1">
+<h3>1. ¿Qué te hacemos?</h3><br>
+<div id="mains"></div>
+<div id="extras" style="display:none"><h3>Extras opcionales</h3><br><div id="exl"></div></div>
+</div>
+
+<div class="pane" data-s="2">
+<h3>2. Elige la fecha</h3><br>
+<div class="row"><button class="btn o" id="pm">‹</button><b id="mt"></b><button class="btn o" id="nm">›</button></div><br>
+<div class="cal" id="cal"></div>
+<p class="note" id="cmsg"></p>
+</div>
+
+<div class="pane" data-s="3">
+<h3>3. Elige la hora</h3><p class="note" id="dl"></p>
+<div class="slots" id="sl"></div>
+</div>
+
+<div class="pane" data-s="4">
+<h3>4. Tus datos</h3><br>
+<label>Nombre</label><input id="nm1" autocomplete="name">
+<label>Teléfono (10 dígitos)</label><input id="ph" inputmode="tel" autocomplete="tel">
+<p class="note" id="er" style="color:#e57373"></p>
+</div>
+
+<div class="pane" data-s="5">
+<h3>5. Confirma</h3><br><div id="sum"></div>
+</div>
+
+<div class="pane" data-s="6">
+<h3>✅ ¡Cita confirmada!</h3><br><div id="done"></div>
+</div>
+
+<br>
+<div class="row" id="bar">
+<div><span class="note">Total</span> <span class="tot" id="tot">$0</span> <span class="note" id="dur"></span></div>
+<div><button class="btn o" id="bk">Atrás</button> <button class="btn" id="nx" style="animation:none">Siguiente</button></div>
+</div>
+</div>
+</section>
+
+<section id="ubicacion" class="rv">
+<h2>Ubicación</h2>
+<p class="sub">Irapuato 701, Industrial, 37340 León de los Aldama, Guanajuato</p>
+<div class="map"><div class="pin">📍</div><b>OG Barber Studio</b><span>Irapuato 701, Industrial<br>37340 León de los Aldama, Gto.</span></div>
+<a class="btn" style="animation:none" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Irapuato+701,+Industrial,+37340+Le%C3%B3n+de+los+Aldama,+Guanajuato">Cómo llegar</a> <a class="btn o" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Irapuato+701,+Industrial,+37340+Le%C3%B3n+de+los+Aldama,+Guanajuato">Ver en Google Maps</a>
+</section>
+
+<section id="contacto" class="rv">
+<h2>Contacto</h2>
+<p class="sub">+52 477 908 1519</p>
+<p><a class="btn" style="animation:none" href="tel:+524779081519">Llamar</a> <a class="btn o" target="_blank" rel="noopener" href="https://wa.me/524779081519">WhatsApp</a> <a class="btn o" target="_blank" rel="noopener" href="https://instagram.com/ogbarberstudio2">📸 @ogbarberstudio2</a></p>
+</section>
+
+<footer>
+<div class="gothic">OG Barber</div>
+<p>Irapuato 701, Industrial, 37340 León, Gto.<br>+52 477 908 1519 · <a href="https://instagram.com/ogbarberstudio2">@ogbarberstudio2</a></p>
+<p id="fh"></p>
+<p><a href="#admin" id="al" style="color:var(--mut)">Administrador</a></p>
+</footer>
+
+<div id="adm"><div class="w" id="admw"></div></div>
+<div id="toast"></div>
+
+<script>
+const API="https://script.google.com/macros/s/AKfycbwU0VSlQMgRBV24y5oX07XP2wILZGipkztCT4Qc-cetsV8MTh-Yky21hAveyINWcDV4/exec";
+const LIVE=API.indexOf("https://")==0;
+const ADMIN_PASS="";
+async function post(o){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)});return r.json()}
+const WA="524779081519";
+const DN=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const MN=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const $=(s,r=document)=>r.querySelector(s);
+const E=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DEF={services:[
+{id:"corte",n:"Corte",p:150,d:45,t:"main",i:"✂️",x:"Corte clásico o moderno con acabado limpio."},
+{id:"barba",n:"Barba",p:100,d:30,t:"main",i:"🧔",x:"Perfilado y arreglo de barba."},
+{id:"combo",n:"Combo corte + barba",p:230,d:75,t:"main",i:"💈",x:"El paquete completo con precio especial."},
+{id:"tijera",n:"Corte con tijera",p:180,d:60,t:"main",i:"✂️",x:"Corte detallado a tijera."},
+{id:"afeitado",n:"Afeitado clásico",p:120,d:30,t:"main",i:"🪒",x:"Navaja y toalla caliente."},
+{id:"cejas",n:"Cejas",p:50,d:15,t:"extra",i:"✨",x:"Solo con un corte o una barba."},
+{id:"acond",n:"Acondicionamiento de barba",p:60,d:15,t:"extra",i:"🧴",x:"Hidratación y brillo."}],
+hours:{0:[10,14],1:null,2:[11,19],3:[11,19],4:[11,19],5:[11,19],6:[10,17]},
+special:{"12-23":[8,20],"12-24":[8,20]}};
+const ld=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cfg=ld("og_cfg")||DEF, appts=ld("og_appts")||[], db=null;
+const vis=()=>cfg.services.filter(s=>!s.h);
+const p2=n=>String(n).padStart(2,"0");
+const dts=(d,m)=>d.replace(/-/g,"")+"T"+p2(Math.floor(m/60))+p2(m%60)+"00";
+const ie=s=>String(s).replace(/[,;\\]/g,"\\$&");
+function icsEv(a,owner){return["BEGIN:VEVENT","UID:"+a.id+"@ogbarber","DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z","DTSTART:"+dts(a.date,a.start),"DTEND:"+dts(a.date,a.start+a.dur),"SUMMARY:"+ie(owner?a.name+" - "+a.svc:"Cita en OG Barber: "+a.svc),"LOCATION:"+ie("OG Barber Studio, Irapuato 701, Industrial, León, Gto."),"DESCRIPTION:"+ie("Total $"+a.total+(a.ex&&a.ex.length?" | Extras: "+a.ex.join(" + "):"")+(owner?" | Tel "+a.phone:"")),"BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:Cita en OG Barber","END:VALARM","END:VEVENT"].join("\r\n")}
+function ics(list,owner){return"BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//OG Barber//ES\r\nCALSCALE:GREGORIAN\r\nX-WR-TIMEZONE:America/Mexico_City\r\n"+list.map(a=>icsEv(a,owner)).join("\r\n")+"\r\nEND:VCALENDAR"}
+function gcal(a){return"https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(a.name+" - "+a.svc)+"&dates="+dts(a.date,a.start)+"/"+dts(a.date,a.start+a.dur)+"&ctz=America/Mexico_City&location="+encodeURIComponent("OG Barber Studio, Irapuato 701, León, Gto.")+"&details="+encodeURIComponent("Total $"+a.total+" | Tel "+a.phone)}
+async function dl(name,txt){if(!(window.claude&&claude.use)){const u=URL.createObjectURL(new Blob([txt],{type:"text/calendar"})),l=document.createElement("a");l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();return}try{const d=await claude.use("downloads");if(!d){toast("La descarga no está disponible aquí");return}await d.save({filename:name,data:txt})}catch(e){if(!e||e.code!="declined")toast("No se pudo descargar")}}
+function wireIcs(a){const b=$("#icsb");if(!b)return;b.onclick=()=>dl("cita-og-barber.ics",ics([a],false))}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2200)}
+const fmt=m=>{const h=Math.floor(m/60),mm=String(m%60).padStart(2,"0");return((h+11)%12+1)+":"+mm+(h<12?" a.m.":" p.m.")};
+const hf=h=>fmt(h*60);
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+function hoursFor(d){const sp=cfg.special&&cfg.special[key(d).slice(5)];if(sp)return sp;return cfg.hours[d.getDay()]||null}
+function pesos(n){return "$"+n}
+
+function renderStatic(){
+ $("#svc").innerHTML=vis().map(s=>`<div class="card"><div class="ic">${s.i||"✂️"}</div><div class="tag">${s.t=="extra"?"Extra opcional":"Servicio"}</div><h3>${E(s.n)}</h3><div class="pr">${pesos(s.p)}</div><p>${E(s.x||"")} · ${s.d} min</p></div>`).join("");
+ const order=[1,2,3,4,5,6,0];
+ $("#hrs").innerHTML=order.map(i=>{const h=cfg.hours[i];return `<tr><td>${DN[i]}</td><td>${h?hf(h[0])+" a "+hf(h[1]):"Sin servicio"}</td></tr>`}).join("");
+ const f=order.map(i=>{const h=cfg.hours[i];return DN[i].slice(0,3)+" "+(h?h[0]+"–"+h[1]+"h":"cerrado")});
+ $("#fh").textContent=f.join(" · ");
+ renderMains();
+}
+
+/* ---- agenda ---- */
+const B={s:1,main:null,ex:new Set(),date:null,time:null};
+let cal=new Date();cal.setDate(1);
+const getS=id=>cfg.services.find(s=>s.id==id);
+function totals(){const m=getS(B.main);if(!m)return{p:0,d:0};let p=m.p,d=m.d;B.ex.forEach(i=>{const e=getS(i);if(e){p+=e.p;d+=e.d}});return{p,d}}
+function renderMains(){
+ $("#mains").innerHTML=vis().filter(s=>s.t!="extra").map(s=>`<div class="opt ${B.main==s.id?"sel":""}" data-m="${s.id}"><div><b>${s.i||""} ${E(s.n)}</b><small>${s.d} min</small></div><b>${pesos(s.p)}</b></div>`).join("");
+ $("#exl").innerHTML=vis().filter(s=>s.t=="extra").map(s=>`<div class="opt ${B.ex.has(s.id)?"sel":""}" data-e="${s.id}"><div><b>¿Quieres agregar ${E(s.n.toLowerCase())}? +${pesos(s.p)}</b><small>+${s.d} min</small></div><b>${B.ex.has(s.id)?"✓":"+"}</b></div>`).join("");
+ $("#extras").style.display=B.main&&$("#exl").children.length?"block":"none";
+ upd();
+}
+$("#mains").onclick=e=>{const o=e.target.closest("[data-m]");if(!o)return;B.main=o.dataset.m;B.time=null;renderMains()};
+$("#exl").onclick=e=>{const o=e.target.closest("[data-e]");if(!o)return;const i=o.dataset.e;B.ex.has(i)?B.ex.delete(i):B.ex.add(i);B.time=null;renderMains()};
+function upd(){
+ const t=totals();$("#tot").textContent=pesos(t.p);$("#dur").textContent=t.d?"· "+t.d+" min":"";
+ document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("show",p.dataset.s==B.s));
+ $("#stp").innerHTML=[1,2,3,4,5].map(i=>`<i class="${i<=Math.min(B.s,5)?"on":""}"></i>`).join("");
+ $("#bk").style.display=B.s>1&&B.s<6?"":"none";
+ $("#nx").style.display=B.s<6?"":"none";
+ $("#nx").textContent=B.s==5?"Confirmar cita":"Siguiente";
+ $("#nx").disabled=(B.s==1&&!B.main)||(B.s==2&&!B.date)||(B.s==3&&!B.time);
+ if(B.s==2)drawCal();if(B.s==3)drawSlots();if(B.s==5)drawSum();
+}
+function drawCal(){
+ const y=cal.getFullYear(),m=cal.getMonth();$("#mt").textContent=MN[m]+" "+y;
+ const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),today=new Date();today.setHours(0,0,0,0);
+ let h=["D","L","M","M","J","V","S"].map(x=>`<b>${x}</b>`).join("");
+ for(let i=0;i<first;i++)h+="<span></span>";
+ for(let d=1;d<=days;d++){const dt=new Date(y,m,d),k=key(dt),past=dt<today,mon=dt.getDay()==1&&!(cfg.special&&cfg.special[k.slice(5)]),closed=!hoursFor(dt);
+  const sp=cfg.special&&cfg.special[k.slice(5)];
+  h+=`<button class="${past||closed&&!mon?"off":""} ${mon&&!past?"blk":""} ${B.date==k?"sel":""} ${sp?"sp":""}" data-d="${k}" data-mon="${mon&&!past?1:0}" ${past?"disabled":""}>${d}</button>`}
+ $("#cal").innerHTML=h;
+}
+$("#cal").onclick=e=>{const b=e.target.closest("[data-d]");if(!b)return;
+ const [y,m,d]=b.dataset.d.split("-").map(Number),dt=new Date(y,m-1,d);
+ if(!hoursFor(dt)){$("#cmsg").textContent=dt.getDay()==1?"Lunes sin servicio":"Sin servicio ese día";return}
+ $("#cmsg").textContent="";B.date=b.dataset.d;B.time=null;drawCal();upd()};
+$("#pm").onclick=()=>{const n=new Date();n.setDate(1);n.setHours(0,0,0,0);const p=new Date(cal);p.setMonth(p.getMonth()-1);if(p>=n){cal=p;drawCal()}};
+$("#nm").onclick=()=>{cal.setMonth(cal.getMonth()+1);drawCal()};
+let remote=[];
+function busy(date){return LIVE?remote.filter(a=>a.date==date):appts.filter(a=>a.date==date)}
+async function loadBusy(d){if(!LIVE)return;try{const r=await(await fetch(API+"?action=busy&from="+d+"&to="+d)).json();remote=r.busy||[]}catch(e){toast("No se pudo cargar la disponibilidad")}}
+function drawSlots(){
+ const [y,m,d]=B.date.split("-").map(Number),dt=new Date(y,m-1,d),h=hoursFor(dt),dur=totals().d;
+ $("#dl").textContent=DN[dt.getDay()]+" "+d+" de "+MN[m-1]+" · "+hf(h[0])+" a "+hf(h[1]);
+ const now=new Date(),isT=key(now)==B.date,nm=now.getHours()*60+now.getMinutes(),bs=busy(B.date);let out="";
+ for(let s=h[0]*60;s+dur<=h[1]*60;s+=30){
+  const taken=bs.some(a=>s<a.start+a.dur&&a.start<s+dur),past=isT&&s<=nm;
+  out+=`<button data-t="${s}" ${taken||past?"disabled":""} class="${B.time===s?"sel":""}">${fmt(s)}</button>`}
+ $("#sl").innerHTML=out||"<p class='note'>No hay horarios que alcancen para esta duración.</p>";
+}
+$("#sl").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;B.time=+b.dataset.t;drawSlots();upd()};
+function summary(){
+ const m=getS(B.main),t=totals(),[y,mo,d]=B.date.split("-").map(Number),dt=new Date(y,mo-1,d);
+ const ex=[...B.ex].map(i=>getS(i)).filter(Boolean);
+ return{m,ex,t,when:DN[dt.getDay()]+" "+d+" de "+MN[mo-1]+" de "+y,hora:fmt(B.time)};
+}
+function drawSum(){
+ const s=summary();
+ $("#sum").innerHTML=`<table><tr><td>Servicio</td><td>${E(s.m.n)}</td></tr><tr><td>Extras</td><td>${s.ex.length?s.ex.map(e=>E(e.n)).join(", "):"Ninguno"}</td></tr><tr><td>Fecha</td><td>${s.when}</td></tr><tr><td>Hora</td><td>${s.hora}</td></tr><tr><td>Cliente</td><td>${E($("#nm1").value)} · ${E($("#ph").value)}</td></tr><tr><td>Total</td><td>${pesos(s.t.p)}</td></tr></table>`;
+}
+$("#bk").onclick=()=>{B.s--;upd()};
+$("#nx").onclick=async()=>{
+ if(B.s==4){const n=$("#nm1").value.trim(),p=$("#ph").value.replace(/\D/g,"");
+  if(n.length<2||p.length<10){$("#er").textContent="Escribe tu nombre y un teléfono de 10 dígitos.";return}$("#er").textContent=""}
+ if(B.s==5){await confirmar();return}
+ B.s++;if(B.s==3){$("#sl").innerHTML="<p class='note'>Cargando horarios…</p>";await loadBusy(B.date)}upd();
+};
+async function confirmar(){
+ const s=summary();
+ if(busy(B.date).some(a=>B.time<a.start+a.dur&&a.start<B.time+s.t.d)){toast("Ese horario se acaba de ocupar");B.s=3;upd();return}
+ const a={id:"c"+Date.now(),date:B.date,start:B.time,dur:s.t.d,svc:s.m.n,ex:s.ex.map(e=>e.n),total:s.t.p,name:$("#nm1").value.trim(),phone:$("#ph").value.replace(/\D/g,""),at:Date.now()};
+ if(LIVE){$("#nx").disabled=true;try{const r=await post({action:"book",appt:a});if(!r.ok){toast(r.error=="busy"?"Ese horario se acaba de ocupar. Elige otro.":"No se pudo guardar. Intenta de nuevo o escríbenos por WhatsApp.");await loadBusy(B.date);B.time=null;B.s=3;upd();return}}catch(e){toast("Sin conexión. Intenta de nuevo.");$("#nx").disabled=false;return}}
+ else{appts.push(a);sv("og_appts",appts)}
+ const [y,mo,d]=B.date.split("-"),f=m=>y+mo+d+"T"+String(Math.floor(m/60)).padStart(2,"0")+String(m%60).padStart(2,"0")+"00";
+ const gc="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Cita en OG Barber: "+s.m.n)+"&dates="+f(B.time)+"/"+f(B.time+s.t.d)+"&ctz=America/Mexico_City&location="+encodeURIComponent("Irapuato 701, Industrial, León, Gto.")+"&details="+encodeURIComponent("Total: $"+s.t.p);
+ const msg="Hola, soy "+a.name+". Agendé en OG Barber: "+s.m.n+(s.ex.length?" + "+s.ex.map(e=>e.n).join(", "):"")+", "+s.when+" a las "+s.hora+". Total $"+s.t.p+". Tel: "+a.phone;
+ $("#done").innerHTML=`<div id="sm"></div><p><a class="btn" style="animation:none" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${encodeURIComponent(msg)}">Enviar confirmación por WhatsApp</a></p><p><a class="btn o" target="_blank" rel="noopener" href="${gc}">Agregar a mi calendario</a></p><p><button class="btn o" id="icsb">Descargar archivo .ics (Apple / Outlook)</button></p><p class="note">Para cancelar o reprogramar escríbenos por WhatsApp.</p>`;
+ B.s=6;upd();wireIcs(a);$("#sum").innerHTML="";const t=document.createElement("table");t.innerHTML=`<tr><td>Servicio</td><td></td></tr><tr><td>Fecha</td><td></td></tr><tr><td>Total</td><td></td></tr>`;
+ const c=t.querySelectorAll("td:last-child");c[0].textContent=s.m.n+(s.ex.length?" + "+s.ex.map(e=>e.n).join(", "):"");c[1].textContent=s.when+", "+s.hora;c[2].textContent=pesos(s.t.p);$("#sm").appendChild(t);
+ B.main=null;B.ex.clear();B.date=null;B.time=null;renderMains();
+}
+
+/* ---- admin ---- */
+function admin(){
+ const w=$("#admw");
+ if(!sessionStorage.getItem("og_ok")){
+  w.innerHTML=`<h2 class="gothic" style="color:var(--gold)">OG Barber · Admin</h2><label>Contraseña</label><input type="password" id="pw"><button class="btn" id="go" style="animation:none">Entrar</button> <a href="#inicio" class="btn o" id="ex">Salir</a>`;
+  $("#go").onclick=async()=>{const pw=$("#pw").value;let ok=false;if(LIVE){try{ok=(await post({action:"auth",pass:pw})).ok}catch(e){toast("Sin conexión");return}}else ok=!!pw&&pw===ADMIN_PASS;if(ok){try{sessionStorage.setItem("og_ok","1");sessionStorage.setItem("og_pw",pw)}catch(e){}admin()}else toast("Contraseña incorrecta")};
+  $("#ex").onclick=()=>$("#adm").classList.remove("show");return}
+ w.innerHTML=`<div class="row"><h2 class="gothic" style="color:var(--gold)">Panel</h2><a href="#inicio" class="btn o" id="ex">Cerrar</a></div><div class="tabs"><button class="btn o" data-tb="s">Servicios</button><button class="btn o" data-tb="h">Horarios</button><button class="btn o" data-tb="c">Citas</button><button class="btn o" data-tb="w">WhatsApp</button></div><div id="tb"></div>`;
+ $("#ex").onclick=()=>$("#adm").classList.remove("show");
+ w.querySelectorAll("[data-tb]").forEach(b=>b.onclick=()=>tab(b.dataset.tb));tab(window._tb||"s");
+}
+function persist(){sv("og_cfg",cfg);renderStatic();if(LIVE){post({action:"saveConfig",pass:sessionStorage.getItem("og_pw"),cfg:cfg}).then(r=>toast(r.ok?"Guardado para todos":"No se pudo guardar")).catch(()=>toast("Sin conexión"));return}toast("Guardado")}
+function tab(t){window._tb=t;const el=$("#tb");
+ if(t=="w"){const U=LIVE?location.origin+location.pathname:"https://tu-pagina.com";
+  const msg=u=>"¡Hola! 👋 Gracias por escribir a OG Barber Studio 💈\n\nAgenda tu cita en línea aquí:\n"+u+"\n\nMar a Vie 11:00–19:00 · Sáb 10:00–17:00 · Dom 10:00–14:00 · Lunes sin servicio.\n📍 Irapuato 701, Industrial, León, Gto.";
+  el.innerHTML=`<div class="box"><p class="note">Pega este texto en WhatsApp Business como mensaje de bienvenida y de ausencia. Cambia el enlace por el de tu página pública.</p><label>Enlace de la página</label><input id="wal" value="${U}"><label>Mensaje</label><textarea id="wam" rows="9"></textarea><button class="btn" id="cp" style="animation:none">Copiar mensaje</button></div>`;
+  $("#wam").value=msg(U);$("#wal").oninput=()=>{$("#wam").value=msg($("#wal").value.trim())};
+  $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText($("#wam").value);toast("Copiado")}catch(e){$("#wam").select();toast("Selecciona y copia el texto")}};return}
+ if(t=="s"){
+  el.innerHTML=cfg.services.map((s,i)=>`<div class="box" style="margin-bottom:12px"><label>Nombre</label><input data-k="n" data-i="${i}" value="${E(s.n)}"><div class="ar"><div><label>Precio $</label><input type="number" data-k="p" data-i="${i}" value="${s.p}"></div><div><label>Duración (min)</label><input type="number" data-k="d" data-i="${i}" value="${s.d}"></div></div><label>Descripción</label><input data-k="x" data-i="${i}" value="${E(s.x||"")}"><label>Tipo</label><select data-k="t" data-i="${i}"><option value="main" ${s.t=="main"?"selected":""}>Servicio principal</option><option value="extra" ${s.t=="extra"?"selected":""}>Extra</option></select><div class="row"><button class="btn o" data-h="${i}">${s.h?"Mostrar":"Ocultar"}</button><button class="btn o" data-x="${i}">Eliminar</button></div></div>`).join("")+`<button class="btn" id="add" style="animation:none">+ Agregar servicio</button>`;
+  el.oninput=e=>{const d=e.target.dataset;if(d.k==null)return;const s=cfg.services[d.i];s[d.k]=(d.k=="p"||d.k=="d")?+e.target.value:e.target.value};
+  el.onchange=e=>{if(e.target.dataset.k!=null)persist()};
+  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+   if(b.id=="add"){cfg.services.push({id:"s"+Date.now(),n:"Nuevo servicio",p:100,d:30,t:"main",i:"✂️",x:""});persist();tab("s")}
+   if(b.dataset.h!=null){const s=cfg.services[b.dataset.h];s.h=!s.h;persist();tab("s")}
+   if(b.dataset.x!=null&&confirm("¿Eliminar este servicio?")){cfg.services.splice(b.dataset.x,1);persist();tab("s")}};
+ }
+ if(t=="h"){
+  const rows=[1,2,3,4,5,6,0].map(i=>{const h=cfg.hours[i];return `<div class="box" style="margin-bottom:10px"><b>${DN[i]}</b><div class="ar"><div><label>Abre (hora 0-23)</label><input type="number" min="0" max="23" data-hd="${i}" data-hk="0" value="${h?h[0]:""}" placeholder="cerrado"></div><div><label>Cierra</label><input type="number" min="1" max="24" data-hd="${i}" data-hk="1" value="${h?h[1]:""}" placeholder="cerrado"></div></div><p class="note">Deja vacío para marcar como cerrado.</p></div>`}).join("");
+  const sp=Object.entries(cfg.special||{}).map(([k,v])=>`<div class="row"><span>${k} · ${v[0]}–${v[1]} h</span><button class="btn o" data-sx="${k}">Quitar</button></div>`).join("");
+  el.innerHTML=rows+`<h3>Fechas especiales (cada año)</h3><br>${sp}<div class="ar"><div><label>Mes-día (MM-DD)</label><input id="sk" placeholder="12-31"></div><div></div><div><label>Abre</label><input type="number" id="sa"></div><div><label>Cierra</label><input type="number" id="sb"></div></div><button class="btn" id="sadd" style="animation:none">Agregar fecha</button>`;
+  el.onchange=e=>{const d=e.target.dataset;if(d.hd==null)return;const i=d.hd,ins=[...el.querySelectorAll(`[data-hd="${i}"]`)],a=ins[0].value,b=ins[1].value;cfg.hours[i]=a!==""&&b!==""?[+a,+b]:null;persist()};
+  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+   if(b.dataset.sx){delete cfg.special[b.dataset.sx];persist();tab("h")}
+   if(b.id=="sadd"){const k=$("#sk").value.trim();if(!/^\d\d-\d\d$/.test(k)||$("#sa").value===""||$("#sb").value===""){toast("Revisa los datos");return}cfg.special=cfg.special||{};cfg.special[k]=[+$("#sa").value,+$("#sb").value];persist();tab("h")}};
+ }
+ if(t=="c"&&LIVE){el.innerHTML='<div class="box"><p>Las citas llegan directo a tu Google Calendar, con nombre, teléfono y recordatorio una hora antes.</p><a class="btn" style="animation:none" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/u/0/r/week">Abrir Google Calendar</a></div>';return}
+ if(t=="c"){
+  const list=[...appts].sort((a,b)=>a.date.localeCompare(b.date)||a.start-b.start);
+  el.innerHTML=(list.length?'<button class="btn" id="exp" style="animation:none;margin-bottom:12px">Exportar todas (.ics)</button>':"")+(list.length?list.map(a=>`<div class="box" style="margin-bottom:10px"><b>${E(a.date)} · ${fmt(a.start)}</b><br>${E(a.name)} · <a href="https://wa.me/52${E(a.phone)}" target="_blank" rel="noopener">${E(a.phone)}</a><br>${E(a.svc)}${a.ex&&a.ex.length?" + "+E(a.ex.join(", ")):""} · $${a.total}<br><div class="row" style="margin-top:8px"><a class="btn o" target="_blank" rel="noopener" href="${gcal(a)}">Google Calendar</a><button class="btn o" data-ca="${E(a.id)}">Cancelar cita</button></div></div>`).join(""):"<p class='note'>Sin citas todavía.</p>");
+  el.onclick=async e=>{if(e.target.id=="exp"){dl("citas-og-barber.ics",ics(appts,true));return}const b=e.target.closest("[data-ca]");if(!b||!confirm("¿Cancelar esta cita?"))return;appts=appts.filter(a=>a.id!=b.dataset.ca);sv("og_appts",appts);try{if(db)await db.collection("appts").doc(b.dataset.ca).delete()}catch(x){}tab("c")};
+ }
+}
+function route(){const on=location.hash=="#admin";$("#adm").classList.toggle("show",on);if(on)admin()}
+addEventListener("hashchange",route);
+
+/* ---- scroll + arranque ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(n=>io.observe(n));
+renderStatic();upd();route();
+if(LIVE)fetch(API+"?action=config").then(r=>r.json()).then(c=>{if(c&&c.services){cfg=c;sv("og_cfg",cfg);renderStatic()}}).catch(()=>{});
+</script>
+</body>
+</html>
