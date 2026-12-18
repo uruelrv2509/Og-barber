@@ -386,5 +386,18 @@ document.querySelectorAll(".rv").forEach(n=>io.observe(n));
 renderStatic();upd();route();
 if(LIVE)fetch(API+"?action=config").then(r=>r.json()).then(c=>{if(c&&c.services){cfg=c;sv("og_cfg",cfg);renderStatic()}}).catch(()=>{});
 </script>
+ <script>
+function drawSlots(){
+ const [y,m,d]=B.date.split("-").map(Number),dt=new Date(y,m-1,d),h=hoursFor(dt),dur=totals().d;
+ $("#dl").textContent=DN[dt.getDay()]+" "+d+" de "+MN[m-1]+" · "+hf(h[0])+" a "+hf(h[1]);
+ const now=new Date(),isT=key(now)==B.date,nm=now.getHours()*60+now.getMinutes();
+ const bs=busy(B.date).slice().sort((a,b)=>a.start-b.start);
+ let free=[[h[0]*60,h[1]*60]];
+ bs.forEach(b=>{const e=b.start+b.dur,nf=[];free.forEach(([x,z])=>{if(e<=x||b.start>=z){nf.push([x,z]);return}if(b.start>x)nf.push([x,b.start]);if(e<z)nf.push([e,z])});free=nf});
+ let out="";
+ free.forEach(([x,z])=>{for(let s=x;s+dur<=z;s+=dur){if(isT&&s<=nm)continue;out+=`<button data-t="${s}" class="${B.time===s?"sel":""}">${fmt(s)}</button>`}});
+ $("#sl").innerHTML=out||"<p class='note'>No hay horarios disponibles ese día para este servicio.</p>";
+}
+</script>
 </body>
 </html>
